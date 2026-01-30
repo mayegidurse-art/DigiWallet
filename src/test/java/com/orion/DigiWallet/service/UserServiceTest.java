@@ -118,22 +118,26 @@ class UserServiceTest {
         // Use assertions to verify the correctness of the returned greeting messages
 
         //remove @Disabled after implementing write test actual method
-        @Disabled
+        //@Disabled
         @Test
         void shouldReturnAdminGreeting_whenRoleIsAdmin() {
-
+            String greeting = userService.generateGreetingMsg(user2.getRole());
+            assertEquals("Admin Access enabled", greeting);
         }
 
-        @Disabled
+        //@Disabled
         @Test
         void shouldReturnUserGreeting_whenRoleIsNotAdmin() {
+            String greeting = userService.generateGreetingMsg(user1.getRole());
+            assertEquals("User Access", greeting);
 
         }
 
-        @Disabled
+        //@Disabled
         @Test
         void shouldReturnUserGreeting_whenRoleIsNull() {
-
+            String greeting = userService.generateGreetingMsg("");
+            assertEquals("User Access", greeting);
         }
     }
 
@@ -158,11 +162,11 @@ class UserServiceTest {
         // Uncomment the below assertions after implementing greeting message logic
         //ONLY IF 1.4 IS DONE
 
-       // assertNotNull(result.get(0).getUserGreetingMessage());
-        // assertNotNull(result.get(1).getUserGreetingMessage());
+        assertNotNull(result.get(0).getUserGreetingMessage());
+        assertNotNull(result.get(1).getUserGreetingMessage());
 
-        // assertTrue(result.get(0).getUserGreetingMessage().contains("User access"));
-        // assertTrue(result.get(1).getUserGreetingMessage().contains("Admin access"));
+        assertTrue(result.get(0).getUserGreetingMessage().contains("User Access"));
+        assertTrue(result.get(1).getUserGreetingMessage().contains("Admin Access enabled"));
 
         // Verify repository interaction
         verify(mockUserRepository, times(1)).findAll();
@@ -171,7 +175,7 @@ class UserServiceTest {
     //TODO: 1.9
     // implement the unit test for getUserById method in UserService
     // remove @Disabled after implementing write test actual method
-    @Disabled
+    //@Disabled
     @Test
     void getUserById_shouldReturnUserWithGreetingMessage() {
         // GIVEN
@@ -185,7 +189,7 @@ class UserServiceTest {
         assertNotNull(result);
         assertEquals(1L, result.getId());
         assertNotNull(result.getUserGreetingMessage());
-        assertTrue(result.getUserGreetingMessage().contains("User access"));
+        assertTrue(result.getUserGreetingMessage().contains("User Access"));
 
         verify(mockUserRepository).findById(1L);
     }

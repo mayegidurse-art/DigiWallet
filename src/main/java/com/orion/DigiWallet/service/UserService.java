@@ -28,14 +28,18 @@ public class UserService  {
 
         List<User> users = userRepository.findAll();
         logger.info("Total users fetched: {}", users.size());
-        return users;
+//        return users;
         //TODO: 1.4
         // For each user in the list, call generateGreetingMsg(user)
         // before returning the list
         // Hint: Use a for-each loop to iterate through the users list
         // test the result on swagger or postman
 
+        for(User user : users){
+            user.setUserGreetingMessage(generateGreetingMsg(user.getRole()));
+        }
 
+        return users;
     }
 
     public User getUserById(Long id) {
@@ -45,7 +49,12 @@ public class UserService  {
         // Example: logger.info("Fetching user with id {}", id);
         // Fetch user from repository
         // test the result on swagger or postman
-        return null;
+        logger.info("Fetching user with ID: {} ",id);
+        User user = userRepository.findById(id).orElseThrow(()->new RuntimeException("User Not Found"));
+
+
+//        return user;
+//        return null;
 
         //TODO: 1.3
         // Before returning the User object, call generateGreetingMsg(role)
@@ -54,6 +63,8 @@ public class UserService  {
         // Then set this greeting message into the User object
         // Hint: Use user.setUserGreetingMessage(greeting)
         // test the result on swagger or postman
+        user.setUserGreetingMessage(generateGreetingMsg(user.getRole()));
+        return user;
 
     }
 
@@ -78,7 +89,15 @@ public class UserService  {
         // Example: "User access"
         // return the complete greeting message as a String
         // write a unit test to verify this method works as expected
-        return null;
+        if(role==null){
+            return "User Access";
+        }
+        role = role.toUpperCase();
+
+        if(role.equals("ADMIN")){
+            return "Admin Access enabled";
+        }
+        return "User Access";
     }
 
     public User updateUserStatus(Long id) {
